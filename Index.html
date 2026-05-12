@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>УБ–Цогтцэций Хүргэлт</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+Mongolian&family=IBM+Plex+Mono:wght@400;700&family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+```
+:root {
+  --bg: #f5f2eb;
+  --bg2: #edeadf;
+  --dark: #1a1a18;
+  --dark2: #2d2d28;
+  --orange: #e85d1a;
+  --orange2: #ff7a3d;
+  --blue: #1a3a5c;
+  --blue2: #2a5a8c;
+  --white: #faf8f3;
+  --muted: #8a8678;
+  --border: #d4cfc0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--dark);
+  font-family: 'Manrope', sans-serif;
+  overflow-x: hidden;
+}
+
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: var(--dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: 64px;
+  border-bottom: 2px solid var(--orange);
+}
+
+.nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+
+.logo-icon {
+  width: 36px; height: 36px;
+  background: var(--orange);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 900; color: white;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+.logo-text { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 3px; color: white; line-height: 1; }
+.logo-sub { font-size: 9px; letter-spacing: 2px; color: var(--orange); font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; }
+
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: 1px; transition: color 0.2s; }
+.nav-links a:hover { color: var(--orange); }
+
+.nav-cta { background: var(--orange); color: white; border: none; padding: 10px 24px; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1px; cursor: pointer; transition: background 0.2s; }
+.nav-cta:hover { background: var(--orange2); }
+
+.hero {
+  min-height: 100vh;
+  background: var(--dark);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 100px 48px 60px;
+  position: relative; overflow: hidden;
+}
+
+.road-lines { position: absolute; bottom: 0; left: 0; right: 0; height: 120px; overflow: hidden; opacity: 0.15; }
+.road-line { position: absolute; bottom: 40px; height: 4px; background: var(--orange); animation: roadMove 2s linear infinite; }
+
+@keyframes roadMove { from { left: -200px; } to { left: 110%; } }
+
+.road-line:nth-child(1) { width: 120px; animation-delay: 0s; bottom: 50px; }
+.road-line:nth-child(2) { width: 80px; animation-delay: 0.6s; bottom: 35px; }
+.road-line:nth-child(3) { width: 160px; animation-delay: 1.2s; bottom: 50px; }
+.road-line:nth-child(4) { width: 60px; animation-delay: 1.8s; bottom: 35px; }
+
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(232,93,26,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(232,93,26,0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hero-content { position: relative; z-index: 2; max-width: 700px; }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(232,93,26,0.15); border: 1px solid rgba(232,93,26,0.4);
+  padding: 6px 16px; margin-bottom: 32px;
+  opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
+}
+
+.badge-dot { width: 8px; height: 8px; background: var(--orange); border-radius: 50%; animation: pulse 1.5s infinite; }
+
+@keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.4); opacity: 0.6; } }
+
+.badge-text { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--orange); text-transform: uppercase; }
+
+.hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(60px, 8vw, 110px); line-height: 0.95; color: white; letter-spacing: 2px; margin-bottom: 8px; opacity: 0; animation: fadeUp 0.7s 0.35s forwards; }
+.hero-title .highlight { color: var(--orange); }
+
+.hero-route { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; opacity: 0; animation: fadeUp 0.7s 0.5s forwards; }
+.route-city { font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 3px; text-transform: uppercase; }
+.route-city.from { color: #4da6ff; }
+.route-city.to { color: var(--orange); }
+
+.route-arrow { flex: 1; display: flex; align-items: center; gap: 4px; max-width: 200px; }
+.route-line { flex: 1; height: 1px; background: linear-gradient(to right, #4da6ff, var(--orange)); }
+.route-dot { width: 6px; height: 6px; background: var(--orange); border-radius: 50%; }
+
+.hero-desc { font-size: 17px; font-weight: 300; color: rgba(255,255,255,0.55); line-height: 1.7; max-width: 500px; margin-bottom: 48px; opacity: 0; animation: fadeUp 0.7s 0.65s forwards; }
+
+.hero-btns { display: flex; gap: 16px; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.7s 0.8s forwards; }
+
+.btn-main { background: var(--orange); color: white; border: none; padding: 16px 40px; font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 14px; letter-spacing: 1px; cursor: pointer; transition: background 0.2s, transform 0.2s; }
+.btn-main:hover { background: var(--orange2); transform: translateY(-2px); }
+
+.btn-outline { background: transparent; color: white; border: 1.5px solid rgba(255,255,255,0.25); padding: 16px 40px; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 1px; cursor: pointer; transition: border-color 0.2s, color 0.2s; }
+.btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+
+.stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--orange); }
+.stat-item { padding: 28px 24px; text-align: center; border-right: 1px solid rgba(255,255,255,0.2); }
+.stat-item:last-child { border-right: none; }
+.stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 42px; color: white; line-height: 1; }
+.stat-label { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.75); margin-top: 4px; }
+
+.how-section { padding: 100px 48px; background: var(--white); }
+
+.section-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--orange); margin-bottom: 12px; display: block; }
+.section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 5vw, 64px); letter-spacing: 2px; line-height: 1; margin-bottom: 60px; }
+
+.steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1.5px solid var(--border); }
+.step { padding: 40px 32px; border-right: 1.5px solid var(--border); position: relative; transition: background 0.3s; }
+.step:last-child { border-right: none; }
+.step:hover { background: var(--bg2); }
+.step-num { font-family: 'Bebas Neue', sans-serif; font-size: 80px; line-height: 1; color: rgba(232,93,26,0.12); position: absolute; top: 16px; right: 20px; }
+.step-icon { font-size: 36px; margin-bottom: 20px; display: block; }
+.step-title { font-weight: 800; font-size: 17px; margin-bottom: 10px; color: var(--dark); }
+.step-desc { font-size: 13px; color: var(--muted); line-height: 1.65; font-weight: 400; }
+
+.route-section { padding: 100px 48px; background: var(--dark); color: white; position: relative; overflow: hidden; }
+.route-section::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(232,93,26,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(232,93,26,0.04) 1px, transparent 1px); background-size: 40px 40px; }
+
+.route-visual { display: flex; align-items: center; gap: 0; margin: 60px 0; position: relative; z-index: 1; }
+.city-block { flex: 0 0 220px; padding: 32px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); }
+.city-block.ub { border-color: rgba(77,166,255,0.4); }
+.city-block.tsogt { border-color: rgba(232,93,26,0.4); }
+.city-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px; }
+.city-label.ub { color: #4da6ff; }
+.city-label.tsogt { color: var(--orange); }
+.city-name { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 2px; line-height: 1.1; }
+.city-detail { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 6px; }
+
+.route-mid { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0 24px; }
+.route-track { width: 100%; height: 3px; background: linear-gradient(to right, #4da6ff, var(--orange)); position: relative; }
+.route-truck { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 24px; animation: truckMove 3s ease-in-out infinite alternate; }
+
+@keyframes truckMove { from { left: 20%; } to { left: 80%; } }
+
+.route-km { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: rgba(255,255,255,0.5); letter-spacing: 2px; }
+.route-time { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--orange); letter-spacing: 2px; }
+
+.prices-section { padding: 100px 48px; background: var(--bg); }
+.prices-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 60px; }
+.price-card { background: var(--white); padding: 48px 36px; border: 1.5px solid var(--border); position: relative; transition: border-color 0.3s, transform 0.3s; }
+.price-card:hover { border-color: var(--orange); transform: translateY(-4px); }
+.price-card.featured { background: var(--dark); color: white; border-color: var(--orange); }
+.price-tag-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); margin-bottom: 12px; }
+.price-name { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 2px; margin-bottom: 24px; }
+.price-amount { font-family: 'Bebas Neue', sans-serif; font-size: 44px; letter-spacing: 1px; line-height: 1; color: var(--orange); margin-bottom: 4px; }
+.price-unit { font-size: 13px; color: var(--muted); margin-bottom: 32px; }
+.price-card.featured .price-unit { color: rgba(255,255,255,0.5); }
+.price-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 36px; }
+.price-features li { font-size: 14px; display: flex; align-items: center; gap: 10px; color: var(--dark2); }
+.price-card.featured .price-features li { color: rgba(255,255,255,0.8); }
+.price-features li::before { content: '✓'; color: var(--orange); font-weight: 900; font-size: 14px; flex-shrink: 0; }
+.price-btn { width: 100%; padding: 14px; font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 1px; cursor: pointer; border: 1.5px solid var(--orange); background: transparent; color: var(--orange); transition: background 0.2s, color 0.2s; }
+.price-btn:hover, .price-card.featured .price-btn { background: var(--orange); color: white; }
+
+.order-section { padding: 100px 48px; background: var(--dark); color: white; position: relative; overflow: hidden; }
+.order-section::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(232,93,26,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(232,93,26,0.04) 1px, transparent 1px); background-size: 40px 40px; }
+
+.order-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; position: relative; z-index: 1; }
+.order-info h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 5vw, 64px); letter-spacing: 2px; line-height: 1; margin-bottom: 20px; }
+.order-info p { font-size: 16px; color: rgba(255,255,255,0.5); line-height: 1.7; margin-bottom: 40px; }
+
+.direction-toggle { display: flex; gap: 0; margin-bottom: 32px; }
+.dir-btn { flex: 1; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.5); font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 13px; cursor: pointer; transition: all 0.2s; }
+.dir-btn.active { background: var(--orange); border-color: var(--orange); color: white; }
+
+.contact-list { display: flex; flex-direction: column; gap: 16px; }
+.contact-item { display: flex; align-items: center; gap: 16px; padding: 16px 20px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
+.contact-icon { font-size: 20px; width: 36px; text-align: center; }
+.contact-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); font-family: 'IBM Plex Mono', monospace; }
+.contact-value { font-size: 15px; font-weight: 600; color: white; }
+
+.order-form { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); padding: 48px; }
+.form-title { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 2px; margin-bottom: 32px; color: var(--orange); }
+.form-group { margin-bottom: 20px; }
+.form-label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 8px; font-family: 'IBM Plex Mono', monospace; }
+.form-input, .form-textarea { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: white; padding: 14px 16px; font-family: 'Manrope', sans-serif; font-size: 15px; outline: none; transition: border-color 0.2s; }
+.form-input:focus, .form-textarea:focus { border-color: var(--orange); }
+.form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.25); }
+.form-textarea { resize: vertical; min-height: 100px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-submit { width: 100%; background: var(--orange); color: white; border: none; padding: 18px; font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 15px; letter-spacing: 1px; cursor: pointer; margin-top: 8px; transition: background 0.2s, transform 0.2s; }
+.form-submit:hover { background: var(--orange2); transform: translateY(-2px); }
+
+.success-msg { display: none; text-align: center; padding: 40px 20px; }
+.success-msg.show { display: block; }
+.success-icon { font-size: 64px; margin-bottom: 16px; }
+.success-title { font-family: 'Bebas Neue', sans-serif; font-size: 36px; letter-spacing: 2px; color: var(--orange); margin-bottom: 12px; }
+.success-text { color: rgba(255,255,255,0.6); font-size: 15px; line-height: 1.6; }
+
+footer { background: #0d0d0b; padding: 48px; display: flex; align-items: center; justify-content: space-between; border-top: 2px solid var(--orange); flex-wrap: wrap; gap: 24px; }
+.footer-brand { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 4px; color: white; }
+.footer-brand span { color: var(--orange); }
+.footer-copy { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 2px; color: rgba(255,255,255,0.3); }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a { font-size: 13px; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--orange); }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+@media (max-width: 900px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero { padding: 90px 20px 50px; }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .how-section, .route-section, .prices-section, .order-section { padding: 60px 20px; }
+  .steps-grid { grid-template-columns: 1fr 1fr; }
+  .step { border-bottom: 1.5px solid var(--border); }
+  .prices-grid { grid-template-columns: 1fr; }
+  .order-grid { grid-template-columns: 1fr; gap: 40px; }
+  .route-visual { flex-direction: column; gap: 24px; }
+  .city-block { width: 100%; flex: none; }
+  .route-mid { width: 100%; }
+  .form-row { grid-template-columns: 1fr; }
+  footer { padding: 32px 20px; flex-direction: column; align-items: flex-start; }
+}
+```
+
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-logo">
+      <div class="logo-icon">УБ</div>
+      <div>
+        <div class="logo-text">УБ–ЦОГТЦЭЦИЙ</div>
+        <div class="logo-sub">Хүргэлтийн Үйлчилгээ</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#how">Хэрхэн ажилладаг</a></li>
+      <li><a href="#route">Чиглэл</a></li>
+      <li><a href="#prices">Үнэ</a></li>
+      <li><a href="#order">Захиалга</a></li>
+    </ul>
+    <button class="nav-cta" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Захиалга өгөх →</button>
+  </nav>
+
+  <section class="hero">
+    <div class="road-lines">
+      <div class="road-line"></div>
+      <div class="road-line"></div>
+      <div class="road-line"></div>
+      <div class="road-line"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="badge-dot"></div>
+        <span class="badge-text">Одоо ажиллаж байна</span>
+      </div>
+      <h1 class="hero-title">
+        НАЙДВАРТАЙ<br>
+        <span class="highlight">ХҮРГЭЛТ</span>
+      </h1>
+      <div class="hero-route">
+        <span class="route-city from">Улаанбаатар</span>
+        <div class="route-arrow">
+          <div class="route-line"></div>
+          <div class="route-dot"></div>
+        </div>
+        <span class="route-city to">Цогтцэций</span>
+      </div>
+      <p class="hero-desc">
+        Улаанбаатар болон Өмнөговь аймгийн Цогтцэций сумын хооронд хоёр чиглэлд хурдан, найдвартай хүргэлтийн үйлчилгээ үзүүлнэ.
+      </p>
+      <div class="hero-btns">
+        <button class="btn-main" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">🚚 Захиалга өгөх</button>
+        <button class="btn-outline" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">Дэлгэрэнгүй</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">Хүргэлт хийсэн</div></div>
+    <div class="stat-item"><div class="stat-num">2</div><div class="stat-label">Чиглэл</div></div>
+    <div class="stat-item"><div class="stat-num">48ц</div><div class="stat-label">Хүргэлтийн хугацаа</div></div>
+    <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Аюулгүй байдал</div></div>
+  </div>
+
+  <section class="how-section" id="how">
+    <span class="section-eyebrow reveal">✦ Хэрхэн ажилладаг вэ</span>
+    <h2 class="section-title reveal">4 АЛХАМААР<br>АМАРХАН</h2>
+    <div class="steps-grid reveal">
+      <div class="step"><div class="step-num">01</div><span class="step-icon">📋</span><div class="step-title">Захиалга өгөх</div><div class="step-desc">Нэр, утас, хаяг болон барааны мэдээллийг бөглөж захиалга өгнө</div></div>
+      <div class="step"><div class="step-num">02</div><span class="step-icon">📞</span><div class="step-title">Баталгаажуулах</div><div class="step-desc">Бид тантай холбогдож захиалгыг баталгаажуулна. Үнэ, хугацааг тохирно</div></div>
+      <div class="step"><div class="step-num">03</div><span class="step-icon">🚗</span><div class="step-title">Очиж авах</div><div class="step-desc">Таны заасан хаягаар очиж барааг хүлээн авна</div></div>
+      <div class="step"><div class="step-num">04</div><span class="step-icon">📦</span><div class="step-title">Хүргэж өгөх</div><div class="step-desc">Хүлээн авагчийн хаягаар аюулгүй хүргэж өгнө. Хүлээн авсны дараа төлнө</div></div>
+    </div>
+  </section>
+
+  <section class="route-section" id="route">
+    <span class="section-eyebrow reveal" style="color:var(--orange)">✦ Хүргэлтийн Чиглэл</span>
+    <h2 class="section-title reveal" style="color:white">ЗАМЫН<br>МЭДЭЭЛЭЛ</h2>
+    <div class="route-visual reveal">
+      <div class="city-block ub">
+        <div class="city-label ub">Нийслэл</div>
+        <div class="city-name">УЛААН-<br>БААТАР</div>
+        <div class="city-detail">Бүх дүүрэгт хүргэнэ</div>
+      </div>
+      <div class="route-mid">
+        <div class="route-track"><div class="route-truck">🚚</div></div>
+        <div class="route-km">≈ 540 КМ</div>
+        <div class="route-time">48 ЦАГ</div>
+      </div>
+      <div class="city-block tsogt">
+        <div class="city-label tsogt">Өмнөговь аймаг</div>
+        <div class="city-name">ЦОГТ-<br>ЦЭЦИЙ</div>
+        <div class="city-detail">Сумын төв болон хотхонд</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;position:relative;z-index:1;" class="reveal">
+      <div style="padding:28px 32px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--orange);text-transform:uppercase;margin-bottom:8px;">Явах хугацаа</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:2px;color:white;">Долоо хоног бүр</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.4);margin-top:4px;">Мягмар, Пүрэв, Бямба</div>
+      </div>
+      <div style="padding:28px 32px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--orange);text-transform:uppercase;margin-bottom:8px;">Хүргэлтийн жин</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:2px;color:white;">1кг – 500кг+</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.4);margin-top:4px;">Жижиг бараанаас том ачаа хүртэл</div>
+      </div>
+      <div style="padding:28px 32px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--orange);text-transform:uppercase;margin-bottom:8px;">Төлбөр</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:2px;color:white;">Хүлээн авахад</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.4);margin-top:4px;">Хүргэж өгсний дараа төлнө</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prices-section" id="prices">
+    <span class="section-eyebrow reveal">✦ Үнийн Мэдээлэл</span>
+    <h2 class="section-title reveal">ХҮРГЭЛТИЙН<br>ҮНЭ</h2>
+    <div class="prices-grid reveal">
+      <div class="price-card">
+        <div class="price-tag-label">Жижиг</div>
+        <div class="price-name">БАГА АЧАА</div>
+        <div class="price-amount">₮8,000–12,000</div>
+        <div class="price-unit">1кг хүртэл · нэг бараа</div>
+        <ul class="price-features">
+          <li>Бичиг баримт, жижиг дурдатгал</li>
+          <li>Эм, гоо сайхны бүтээгдэхүүн</li>
+          <li>Хувцас, даавуу</li>
+          <li>48 цагт хүргэнэ</li>
+        </ul>
+        <button class="price-btn" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Захиалах →</button>
+      </div>
+      <div class="price-card featured">
+        <div class="price-tag-label">Дунд</div>
+        <div class="price-name">ДУНД АЧАА</div>
+        <div class="price-amount">₮15,000–19,000</div>
+        <div class="price-unit">1кг – 10кг · нэг бараа</div>
+        <ul class="price-features">
+          <li>Гэрийн хэрэгслийн бараа</li>
+          <li>Хүнсний бүтээгдэхүүн</li>
+          <li>Цахилгаан бараа</li>
+          <li>48 цагт хүргэнэ</li>
+        </ul>
+        <button class="price-btn" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Захиалах →</button>
+      </div>
+      <div class="price-card">
+        <div class="price-tag-label">Том</div>
+        <div class="price-name">ТОМ АЧАА</div>
+        <div class="price-amount">Тохирно</div>
+        <div class="price-unit">10кг дээш · тоо ширхгээр</div>
+        <ul class="price-features">
+          <li>Тавилга, том хэрэгсэл</li>
+          <li>Барилгын материал</li>
+          <li>Бөөний захиалга</li>
+          <li>Үнэ тохиролцоно</li>
+        </ul>
+        <button class="price-btn" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Захиалах →</button>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:24px;color:var(--muted);font-size:13px;">* Үнэ нь жин, хэмжээ болон чиглэлээс хамаарч өөрчлөгдөж болно. Дэлгэрэнгүйг утсаар тодруулна уу.</p>
+  </section>
+
+  <section class="order-section" id="order">
+    <div class="order-grid">
+      <div class="order-info reveal">
+        <span class="section-eyebrow" style="color:var(--orange)">✦ Захиалга өгөх</span>
+        <h2>ЗАХИАЛГАА<br><span style="color:var(--orange)">ӨГӨӨРЭЙ</span></h2>
+        <p>Маягтыг бөглөсний дараа бид тантай удалгүй холбогдож захиалгыг баталгаажуулна.</p>
+
+```
+    <div style="margin-bottom:24px;">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:3px;color:rgba(255,255,255,0.4);text-transform:uppercase;margin-bottom:12px;">Хүргэлтийн чиглэл:</div>
+      <div class="direction-toggle">
+        <button class="dir-btn active" id="dir1" onclick="setDir(1)">🏙️ УБ → Цогтцэций</button>
+        <button class="dir-btn" id="dir2" onclick="setDir(2)">⛏️ Цогтцэций → УБ</button>
+      </div>
+    </div>
+
+    <div class="contact-list">
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Утас</div>
+          <div class="contact-value">+976 8062-6108 | +976 8805-0744</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">💬</div>
+        <div>
+          <div class="contact-label">Facebook / Messenger</div>
+          <div class="contact-value">УБ-Цогтцэций Хүргэлт</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🏦</div>
+        <div>
+          <div class="contact-label">Төлбөрийн данс</div>
+          <div class="contact-value">Хаан Банк: 5034904331</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.4);margin-top:2px;">Батбаяр Мөнх-эрдэнэ</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-label">Ажлын цаг</div>
+          <div class="contact-value">08:00 – 20:00 · 7 хоног</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <div class="order-form" id="orderFormWrap">
+      <div class="form-title">ЗАХИАЛГЫН МАЯГТ</div>
+      <div id="orderForm">
+        <div id="dirDisplay" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--orange);text-transform:uppercase;margin-bottom:24px;padding:10px 16px;border:1px solid rgba(232,93,26,0.3);background:rgba(232,93,26,0.06);">
+          🚚 УБ → ЦОГТЦЭЦИЙ
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Таны нэр *</label>
+            <input class="form-input" type="text" id="senderName" placeholder="Овог Нэр">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Утасны дугаар *</label>
+            <input class="form-input" type="tel" id="senderPhone" placeholder="8800-0000">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Барааг авах хаяг *</label>
+          <input class="form-input" type="text" id="pickupAddr" placeholder="Дүүрэг, хороо, байр, тоот...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Хүлээн авагчийн нэр *</label>
+          <input class="form-input" type="text" id="receiverName" placeholder="Овог Нэр">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Хүлээн авагчийн утас *</label>
+            <input class="form-input" type="tel" id="receiverPhone" placeholder="8800-0000">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Хүргэх хаяг *</label>
+            <input class="form-input" type="text" id="deliveryAddr" placeholder="Хаяг...">
+          </div>
+        </div>
+        <div class="form-group">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <label class="form-label" style="margin-bottom:0;">Барааны жагсаалт *</label>
+            <button type="button" onclick="addItem()" style="background:var(--orange);color:white;border:none;padding:7px 16px;font-family:'Manrope',sans-serif;font-weight:700;font-size:12px;letter-spacing:1px;cursor:pointer;">+ Бараа нэмэх</button>
+          </div>
+          <div id="itemsList"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Нэмэлт тэмдэглэл</label>
+          <textarea class="form-textarea" id="notes" placeholder="Өөр мэдээлэл..." style="min-height:70px;"></textarea>
+        </div>
+        <button class="form-submit" onclick="submitOrder()">ЗАХИАЛГА ИЛГЭЭХ 🚚</button>
+      </div>
+
+      <div class="success-msg" id="successMsg">
+        <div class="success-icon">✅</div>
+        <div class="success-title">ЗАХИАЛГА ХҮЛЭЭН АВЛАА!</div>
+        <div class="success-text">Бид удалгүй тантай холбогдож захиалгыг баталгаажуулна.<br>Утас: <strong style="color:var(--orange)">+976 8062-6108</strong></div>
+        <button class="btn-main" style="margin-top:24px;" onclick="resetForm()">Шинэ захиалга</button>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+  </section>
+
+  <footer>
+    <div>
+      <div class="footer-brand">УБ–<span>ЦОГТЦЭЦИЙ</span></div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.3);margin-top:4px;font-family:'IBM Plex Mono',monospace;letter-spacing:2px;">ХҮРГЭЛТИЙН ҮЙЛЧИЛГЭЭ</div>
+    </div>
+    <div class="footer-links">
+      <a href="#how">Хэрхэн ажилладаг</a>
+      <a href="#route">Чиглэл</a>
+      <a href="#prices">Үнэ</a>
+      <a href="#order">Захиалга</a>
+    </div>
+    <div class="footer-copy">© 2025 УБ–Цогтцэций Хүргэлт. Бүх эрх хамгаалагдсан.</div>
+    <a href="admin.html" style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:2px;color:rgba(255,255,255,0.1);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='rgba(232,93,26,0.5)'" onmouseout="this.style.color='rgba(255,255,255,0.1)'">⚙ admin</a>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => obs.observe(el));
+
+    let currentDir = 1;
+    function setDir(d) {
+      currentDir = d;
+      document.getElementById('dir1').classList.toggle('active', d === 1);
+      document.getElementById('dir2').classList.toggle('active', d === 2);
+      document.getElementById('dirDisplay').textContent =
+        d === 1 ? '🚚 УБ → ЦОГТЦЭЦИЙ' : '🚚 ЦОГТЦЭЦИЙ → УБ';
+    }
+
+    let itemCount = 0;
+
+    function addItem() {
+      itemCount++;
+      const id = itemCount;
+      const list = document.getElementById('itemsList');
+      const div = document.createElement('div');
+      div.id = 'item-' + id;
+      div.style.cssText = 'background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);padding:16px;margin-bottom:12px;';
+      div.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--orange);text-transform:uppercase;">Бараа #${id}</span>
+          ${id > 1 ? `<button type="button" onclick="removeItem(${id})" style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.5);border:1px solid rgba(255,255,255,0.15);padding:4px 12px;font-size:12px;cursor:pointer;">✕ Устгах</button>` : ''}
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Барааны нэр, тайлбар *</label>
+          <input class="form-input item-desc" type="text" id="desc-${id}" placeholder="Барааны нэр, тоо ширхэг...">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;">
+          <div>
+            <label class="form-label" style="font-size:10px;">Жин (кг)</label>
+            <input class="form-input" type="number" id="weight-${id}" placeholder="0.0" min="0" step="0.1">
+          </div>
+          <div>
+            <label class="form-label" style="font-size:10px;">Өндөр (см)</label>
+            <input class="form-input" type="number" id="height-${id}" placeholder="0" min="0">
+          </div>
+          <div>
+            <label class="form-label" style="font-size:10px;">Урт (см)</label>
+            <input class="form-input" type="number" id="length-${id}" placeholder="0" min="0">
+          </div>
+          <div>
+            <label class="form-label" style="font-size:10px;">Өргөн (см)</label>
+            <input class="form-input" type="number" id="width-${id}" placeholder="0" min="0">
+          </div>
+        </div>
+      `;
+      list.appendChild(div);
+    }
+
+    function removeItem(id) {
+      const el = document.getElementById('item-' + id);
+      if (el) el.remove();
+    }
+
+    function submitOrder() {
+      const required = ['senderName','senderPhone','pickupAddr','receiverName','receiverPhone','deliveryAddr'];
+      let valid = true;
+      required.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el.value.trim()) { el.style.borderColor = '#e85d1a'; valid = false; }
+        else { el.style.borderColor = ''; }
+      });
+      const descFields = document.querySelectorAll('.item-desc');
+      if (descFields.length === 0) {
+        alert('⚠️ Дор хаяж нэг бараа нэмнэ үү!');
+        return;
+      }
+      descFields.forEach(el => {
+        if (!el.value.trim()) { el.style.borderColor = '#e85d1a'; valid = false; }
+        else { el.style.borderColor = ''; }
+      });
+      if (!valid) { alert('⚠️ Бүх шаардлагатай талбарыг бөглөнө үү!'); return; }
+      // Захиалгыг localStorage-д хадгалах
+      const items = [];
+      let i = 1;
+      while (document.getElementById('item-' + i) !== null || i <= itemCount) {
+        const desc = document.getElementById('desc-' + i);
+        if (desc) {
+          items.push({
+            desc: desc.value,
+            weight: document.getElementById('weight-' + i)?.value || '',
+            height: document.getElementById('height-' + i)?.value || '',
+            length: document.getElementById('length-' + i)?.value || '',
+            width:  document.getElementById('width-' + i)?.value || '',
+          });
+        }
+        i++;
+        if (i > 50) break;
+      }
+
+      const order = {
+        id: Date.now().toString().slice(-6),
+        status: 'new',
+        createdAt: Date.now(),
+        direction: currentDir.toString(),
+        senderName: document.getElementById('senderName').value,
+        senderPhone: document.getElementById('senderPhone').value,
+        pickupAddr: document.getElementById('pickupAddr').value,
+        receiverName: document.getElementById('receiverName').value,
+        receiverPhone: document.getElementById('receiverPhone').value,
+        deliveryAddr: document.getElementById('deliveryAddr').value,
+        notes: document.getElementById('notes').value,
+        items: items,
+      };
+
+      const existing = JSON.parse(localStorage.getItem('ub_tsogt_orders') || '[]');
+      existing.unshift(order);
+      localStorage.setItem('ub_tsogt_orders', JSON.stringify(existing));
+
+      document.getElementById('orderForm').style.display = 'none';
+      document.getElementById('successMsg').classList.add('show');
+    }
+
+    function resetForm() {
+      document.getElementById('orderForm').style.display = 'block';
+      document.getElementById('successMsg').classList.remove('show');
+      ['senderName','senderPhone','pickupAddr','receiverName','receiverPhone','deliveryAddr','notes']
+        .forEach(id => document.getElementById(id).value = '');
+      document.getElementById('itemsList').innerHTML = '';
+      itemCount = 0;
+      addItem();
+    }
+
+    // Auto-add first item on load
+    addItem();
+  </script>
+
+</body>
+</html>
